@@ -87,6 +87,12 @@ Copy the skill folders you want into your agent's skill directory, and the `docs
 
 Every cycle: pick one system, have 2–3 free models review it with P0/P1/P2 proposals, implement the consensus P0 in the same round, verify on phone and desktop, log it, and report three lines. Red lines come back to you; fake-state proposals get blocked.
 
+## 致謝 / Credits
+
+三件套（design-principles／project-goals／empirical-research）的靈感來自 @ailazytech 土豆姊在 Threads 分享的「最後三個 skill」概念，我們照自己的實作經驗寫成文件與 skill，謝謝啟發。
+
+The three-piece framework (design-principles / project-goals / empirical-research) was inspired by @ailazytech's Threads post on the "final three skills"; the documents and skills here are our own implementation. Thanks for the spark.
+
 ## 授權 / License
 
 MIT — 見 [LICENSE](LICENSE)。find-a-way 與 sacred-essence-muse 為概念改寫，出處註明於各自 SKILL.md。

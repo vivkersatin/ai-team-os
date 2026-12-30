@@ -30,3 +30,7 @@
 - 查不到的數字寫「無法查核」，不編。
 - 失敗照實報：誰失敗、逾時、額度滿、換誰接手；不把沒交件寫成交件。
 - 對照實驗優先於感覺：前後截圖、雙版尺寸、重複操作、真機親開；使用者的眼睛是最終驗收，感覺類判斷不自己宣布對味。
+
+## Shift-left: turn every caught bug into a check
+
+When an agent's mistake is caught, fixing it is not enough. Move the check earlier: add an automated test, CI gate, or mandatory checklist item so the same class of mistake fails loudly next time, before delivery. A rule in a document is a request; a failing build is a gate. Reviews catch first offenses; checks prevent repeats.

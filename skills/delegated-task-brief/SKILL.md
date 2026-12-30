@@ -72,3 +72,10 @@ description: Assemble a complete self-contained brief for each delegated worker 
 - Self-check each returned result against its acceptance terms before presenting it, rejecting empty output, the wrong medium or language, reasoning traces, login error text and fragments that are not the finished work, then rerun or reroute once with a corrected brief and escalate only when the second attempt also fails.
 
 - Count an asset as done only once it is integrated at its named destination in a usable form, extracting it from any container the worker returned it in, since a produced file nobody has placed does not change the delivered result.
+
+## Example-first briefs
+
+Attach one accepted example of the same kind of deliverable so the worker learns format and quality bar, not content. List unknowns as open questions instead of letting the worker invent them; put the definition of done in the brief.
+
+## Coding dispatch ladder (concept from Ponytail, MIT, DietrichGebert/ponytail)
+Before writing code, walk the ladder: does it need to exist → already in the codebase → standard library / platform native → installed dependency → one-liner → minimal implementation. Never cut trust-boundary validation, error handling, security, or accessibility. Leave one small test for non-trivial logic. End the delivery by stating what was skipped and what the risks are.
