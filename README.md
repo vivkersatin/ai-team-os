@@ -17,6 +17,7 @@ AI Team OS is an operating system distilled from real daily use: decision standa
 - 換皮充版本、模擬充真執行、假數字 → **誠實紀律**：真引擎、真機制、真數字，模擬就標明。
 - 記憶越記越亂、整理時悄悄弄丟 → **兩層記憶治理**＋GC 只提案、失效兩段式、條目對賬。
 - 「免費」服務走到建機才發現要綁卡 → **免費門檻查證**：在真正的建立步驟驗證，不看行銷頁。
+- 備援看似很多、故障時一起倒 → **派工治理**：獨立故障域、跨鏈集中度、三態熔斷、Retry Budget、交接信封、品質門與背壓，見 [docs/dispatch-governance.md](docs/dispatch-governance.md)。
 
 ## 架構 / Architecture
 
@@ -86,6 +87,10 @@ Copy the skill folders you want into your agent's skill directory, and the `docs
 5. 紅燈不自動執行，帶回給你拍板；假狀態的建議（例如沒有真資料卻要做狀態徽章）擋下列待辦。
 
 Every cycle: pick one system, have 2–3 free models review it with P0/P1/P2 proposals, implement the consensus P0 in the same round, verify on phone and desktop, log it, and report three lines. Red lines come back to you; fake-state proposals get blocked.
+
+## 更新紀錄 / Changelog
+
+- **2026-12-31**：派工治理升級——公開／私用拆分、獨立備援與故障域、P0–P3 與三資源池、三態熔斷與 Retry Budget、交接信封與副作用分級、品質門與冪等任務狀態、能力登記表 TTL、輕量 Orchestrator、背壓／恢復／配置治理／告警處置；設計收斂，架構凍結，只針對可重現故障小幅迭代。詳見 [docs/dispatch-governance.md](docs/dispatch-governance.md)。
 
 ## 致謝 / Credits
 
