@@ -63,6 +63,20 @@
   生產者不自驗，驗收附證據；硬性不合格（格式壞、截斷、幻覺、編數字、
   安全違規、模擬充真執行）直接 D，軟性退修只記分不觸發冷卻。
 - 固定品質基準題集同題跨模型比較；HTTP 200 不等於品質合格。
+- 驗收證據分級（「能編譯不算證據」）：證據強度要對齊改動類型，
+  口頭宣稱與編譯通過只是最低一級。改命令列／腳本，跑真指令並留
+  實際輸出；改介面，在執行中的軟體實際走完使用者流程，截圖或錄影
+  與基準圖比對；改資料或狀態，讀回實際結果核對筆數與內容。
+  專案還沒有測試時，先建行為地圖／驗收清單（核心流程、預期結果、
+  邊界情況）讓驗收者照著逐項檢查，不憑感覺抽查。部署成功只證明
+  檔案到了，不等於驗收通過：上線後複查要含重整後重走流程與同一
+  動作重複操作兩次，第一次能用不代表第二次還能用。
+- 重複錯誤四層修補：從退回／抓包紀錄定期找重複出現的錯誤，
+  修補優先序由強到弱——架構（讓錯誤不可能發生）→ 型別／Lint／CI
+  （提交時就紅燈）→ 測試（回歸案例擋下重演）→ 文字規則（寫進
+  文件提醒）。文字提醒是最弱的最後一層，只能補前面三層擋不住的；
+  只留一句「下次注意」等於沒修。這是 shift-left 的落地順序：
+  抓到錯的當下就決定它該落在哪一層，而不是全部堆進規則文件。
 - 任務狀態：QUEUED／RUNNING／VALIDATING／COMPLETED／RETRYING／
   NEEDS_REVIEW／FAILED；冪等鍵防重複交付，舊 attempt 遲到不得覆蓋新成果，
   完成前驗成果存在、可讀、非空。
@@ -105,6 +119,34 @@ and quota pool; watch cross-chain concentration and shared-backup congestion.
 Govern with P0–P3 priorities and A/B/C resource pools, three-state circuit
 breakers, retry budgets, handoff envelopes, side-effect levels, quality gates,
 idempotent task states, a TTL-bound capability registry, backpressure,
-checkpoint recovery, config linting, and alerts with runbooks. Prefer a
-lightweight local orchestrator over a full gateway. Once converged, freeze the
-core architecture and iterate only against reproducible failures.
+checkpoint recovery, config linting, and alerts with runbooks. Grade
+acceptance evidence by change type — compiling is not evidence: run the real
+command and keep its output, walk the user flow in the running software with
+screenshots against a baseline, and build a behaviour map first when a project
+has no tests; a successful deploy still needs a post-deploy recheck with
+reloads and repeated actions. Fix recurring errors in four layers, strongest
+first: architecture, then types/lint/CI, then tests, and written rules last.
+Prefer a lightweight local orchestrator over a full gateway. Once converged,
+freeze the core architecture and iterate only against reproducible failures.
+
+## 8. 實戰教訓（2027-01-01 三次故障）
+
+規則寫對了，底層水管還是會漏。以下三件同一天發生、當天修復，
+都已實測驗證：
+
+- **模型會無預警消失，靠探針不靠公告**：主力免費模型某天回 404
+  （目錄仍列著、function not found），數小時後自行恢復，是供應商
+  免費層暫時故障而非下架；官方 EOL 頁只涵蓋自架產品，託管 API
+  的移除不保證公告。修法：派工當下探針——候選鏈依序打 1-token
+  請求選第一顆活的，結果快取數小時避免每派都探，換模型記 log
+  供週復盤。備援鏈裡的模型必須實測活著，逾時或 404 的殭屍模型
+  放進鏈裡等於沒有備援。每幾天探一次有空窗，派工當下探針零空窗。
+- **排程回報指向要明寫，不靠預設**：整理/重建對話窗口後，指向
+  已刪窗口的排程會失效；更隱蔽的是指向為空、靠系統預設投遞的
+  排程，平常能跑、整理後最容易出事。修法：每個排程的投遞目標
+  明寫；重建窗口的流程固定包含「查所有排程指向、改指向新窗口、
+  空指向一併明寫」並驗證後才刪舊窗口。
+- **長任務不要前景 SSH 死等**：兩輪平行派工到同一台主機，前景
+  SSH 連線中途 Broken pipe，第一棒無交件被迫換手。修法：長任務
+  背景執行、產出寫檔再輪詢；SSH 加保活（ServerAliveInterval）；
+  斷線先查遠端產出檔是否已交件，再決定換棒，不直接判失敗重派。
