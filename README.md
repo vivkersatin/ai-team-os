@@ -13,7 +13,7 @@ AI Team OS is an operating system distilled from real daily use: decision standa
 - AI 每次遇到取捨都要問你，或自己亂選 → **三件套**先寫好標準，它照標準選。
 - 免費額度一堆模型閒著，主力 agent 卻自己燒額度做小事 → **強制派工**：公開小事先派免費模型，主力只拆題、驗收、整合。
 - 單一模型額度滿就停工等重置 → **換手鏈**：額度低於 20% 自動換備援，整鏈滿才排隊，永不默默停工。
-- 做完宣布完成，上線才發現點不開、手機版擠爆 → **完成定義**：真做到＋雙版實測＋真人流程複查＋版控先行，缺一不算。
+- 做完宣布完成，上線才發現點不開、手機版擠爆 → **完成定義**：真做到＋雙版實測＋真人流程複查＋版控先行，缺一不算；驗收證據分級，能編譯不算證據，改介面要走完流程截圖比基準。
 - 換皮充版本、模擬充真執行、假數字 → **誠實紀律**：真引擎、真機制、真數字，模擬就標明。
 - 記憶越記越亂、整理時悄悄弄丟 → **兩層記憶治理**＋GC 只提案、失效兩段式、條目對賬。
 - 「免費」服務走到建機才發現要綁卡 → **免費門檻查證**：在真正的建立步驟驗證，不看行銷頁。
@@ -90,13 +90,20 @@ Every cycle: pick one system, have 2–3 free models review it with P0/P1/P2 pro
 
 ## 更新紀錄 / Changelog
 
+- **2027-01-01**：寫碼派工硬規則——寫程式第一棒派寫碼苦力（小型派 coding agent、大型派 Claude、互為第二棒），主力只拆題派工驗收整合不親寫實作 code；接手例外須台帳記派誰與失敗訊號、回報註明原因，週復盤統計親寫次數目標 0。模型目錄暫時 404 靠派工前探針選可用模型，長任務背景跑寫檔輪詢不前景乾等。同步進 free-labor-dispatch。
+
 - **2026-12-31**：派工治理升級——公開／私用拆分、獨立備援與故障域、P0–P3 與三資源池、三態熔斷與 Retry Budget、交接信封與副作用分級、品質門與冪等任務狀態、能力登記表 TTL、輕量 Orchestrator、背壓／恢復／配置治理／告警處置；設計收斂，架構凍結，只針對可重現故障小幅迭代。詳見 [docs/dispatch-governance.md](docs/dispatch-governance.md)。
+- **2026-12-31**：驗收紀律補強——證據分級（能編譯不算證據：真指令留輸出、介面走流程截圖比基準、沒測試先建行為地圖、部署後含重整與重複操作的複查）與重複錯誤四層修補（架構→型別/Lint/CI→測試→文字規則），同步進治理文件、free-labor-dispatch 與 responsive-content-delivery-check。
 
 ## 致謝 / Credits
 
 三件套（design-principles／project-goals／empirical-research）的靈感來自 @ailazytech 土豆姊在 Threads 分享的「最後三個 skill」概念，我們照自己的實作經驗寫成文件與 skill，謝謝啟發。
 
 The three-piece framework (design-principles / project-goals / empirical-research) was inspired by @ailazytech's Threads post on the "final three skills"; the documents and skills here are our own implementation. Thanks for the spark.
+
+驗收證據分級與四層修補的概念啟發自 Lauren Tan（poteto）的 [pstack](https://github.com/cursor/plugins/tree/main/pstack)（MIT）；我們只借概念，用自己的話寫進既有流程，沒有搬運原文或整包裝。
+
+The acceptance-evidence grading and four-layer error-fixing ideas were inspired by Lauren Tan's (poteto) [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT); concepts only, rewritten in our own words into our existing workflow — no copied text, no bundled package.
 
 ## 授權 / License
 
